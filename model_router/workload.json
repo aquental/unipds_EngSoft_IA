@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Priya",
+    "turns": [
+      {
+        "message": "How much storage does the Pro plan include?",
+        "required_terms": [
+          [
+            "2 tb",
+            "2tb",
+            "2 terabyte"
+          ]
+        ]
+      },
+      {
+        "message": "I was charged twice for my annual Pro renewal this month. Can you refund one of the charges?",
+        "required_terms": [
+          [
+            "billing"
+          ]
+        ]
+      },
+      {
+        "message": "And what happens if I just dispute the second charge with my bank?",
+        "required_terms": [
+          [
+            "pause",
+            "dispute"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Marcus",
+    "turns": [
+      {
+        "message": "How much storage does the Pro plan include?",
+        "required_terms": [
+          [
+            "2 tb",
+            "2tb",
+            "2 terabyte"
+          ]
+        ]
+      },
+      {
+        "message": "I reset my password but the link in the email says it has expired.",
+        "required_terms": [
+          [
+            "30 minutes",
+            "thirty minutes"
+          ]
+        ]
+      },
+      {
+        "message": "Now the codes from my authenticator app are rejected every time I try to sign in.",
+        "required_terms": [
+          [
+            "time",
+            "clock"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Elena",
+    "turns": [
+      {
+        "message": "Some files in our shared Design folder on Windows 11 never finish syncing while other files in the same folder sync fine. We are well under the storage limit and none of the files are open anywhere.",
+        "required_terms": [
+          [
+            "name",
+            "character",
+            "log"
+          ]
+        ]
+      },
+      {
+        "message": "The stuck files are 'Homepage v2: final.psd', 'Icons set.' and 'Logo 12:00.ai'. The ones that work have plain names.",
+        "required_terms": [
+          [
+            "rename",
+            "colon",
+            "period"
+          ]
+        ]
+      },
+      {
+        "message": "If we rename them, do we lose the version history?",
+        "required_terms": [
+          [
+            "version"
+          ]
+        ]
+      },
+      {
+        "message": "One more thing: on one laptop the tray icon shows the client as paused and nothing syncs there at all.",
+        "required_terms": [
+          [
+            "resume",
+            "pause",
+            "sign"
+          ]
+        ]
+      },
+      {
+        "message": "Where do we find the client log if you need it later?",
+        "required_terms": [
+          [
+            "show logs",
+            "help"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Daniel",
+    "turns": [
+      {
+        "message": "How much storage does the Pro plan include?",
+        "required_terms": [
+          [
+            "2 tb",
+            "2tb",
+            "2 terabyte"
+          ]
+        ]
+      },
+      {
+        "message": "A contractor deleted our shared 'Q3 Campaign' folder this morning and the whole team lost access. Can it be restored?",
+        "required_terms": [
+          [
+            "restore",
+            "trash"
+          ]
+        ]
+      },
+      {
+        "message": "I am the Team admin. What do you need from me to get it back?",
+        "required_terms": [
+          [
+            "path",
+            "date"
+          ]
+        ]
+      }
+    ]
+  }
+]
