@@ -3,8 +3,8 @@ import uuid
 
 from flask import Flask, jsonify, render_template, request
 
-from chatbot import assistant
-from chatbot.spend_log import load_records, reset_log, summarize
+from optimize_caching import assistant
+from optimize_caching.spend_log import load_records, reset_log, summarize
 
 app = Flask(__name__)
 

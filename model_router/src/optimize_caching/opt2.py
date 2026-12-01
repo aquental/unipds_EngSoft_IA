@@ -4,7 +4,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from chatbot.cost_layer import Completion
+from optimize_caching.cost_layer import Completion
 
 LOG_PATH = Path("spend.jsonl")
 

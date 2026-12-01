@@ -12,7 +12,7 @@ O repositório tem cinco projetos independentes em [src/](src/):
 | [llm_costs](#llm_costs--chatbot-com-medidor-de-custo) | Chatbot de suporte com interface web que mostra tokens e custo de cada resposta | Servidor web |
 | [token_budget](#token_budget--orçamento-de-tokens) | Corte do histórico do chat e saída estruturada para gastar menos tokens | Scripts |
 | [response_caching](#response_caching--cache-de-respostas) | Cache da aplicação que evita repetir chamadas para o mesmo prompt | Scripts |
-| [optimize_caching](#optimize_caching--cache-de-prompt) | Cache de prompt do provedor, implícito e explícito, e quanto ele economiza | Scripts |
+| [optimize_caching](#optimize_caching--cache-de-prompt) | Cache de prompt do provedor, implícito e explícito, e quanto ele economiza. Inclui uma cópia do chatbot do llm_costs como ponto de partida para otimizar o cache | Scripts e servidor web |
 
 ## Configuração
 
@@ -319,3 +319,57 @@ uma execução não aproveite o cache da anterior.
   o mesmo experimento, somando o uso de cada modo. No fim, compara as unidades
   de entrada cobradas pelo cache implícito, pelo explícito e sem cache. Uma
   unidade é um token comum: a escrita no cache custa 1,25 e a leitura, 0,10.
+
+### Chatbot de base para otimizar
+
+A pasta também tem uma cópia do chatbot [llm_costs](#llm_costs--chatbot-com-medidor-de-custo):
+mesmo servidor Flask, mesma página de chat, mesma política de suporte e mesmo
+modelo (`gpt-5.6-sol`). Ela é o ponto de partida para aplicar o cache de prompt
+a uma aplicação real.
+
+Nesta versão inicial o cache quase não funciona. Em
+[prompt.py](src/optimize_caching/prompt.py), a mensagem `developer` começa com
+um cabeçalho que muda a cada requisição (horário atual, nome do cliente, id da
+conversa e um UUID aleatório) e só depois vem a política longa. O cache do
+provedor reaproveita apenas o início idêntico do prompt, então o cabeçalho
+variável impede que a política seja lida do cache. As regras do assistente
+também pedem respostas longas, o que aumenta os tokens de saída.
+
+O [main.py](src/optimize_caching/main.py) mede esse efeito. Ele repete a
+conversa "Elena" do [workload.json](workload.json) e, para cada turno, mostra os
+tokens de entrada (e quantos vieram do cache), os tokens de saída, o custo e se
+a resposta citou o fato da política que o turno exige. No fim, imprime um
+perfil com o total de chamadas, os tokens, a média de entrada por turno, o
+custo e o turno mais caro.
+
+Para rodar, use dois terminais na pasta `model_router`:
+
+```bash
+uv run python -m optimize_caching.server   # terminal 1: sobe o servidor
+uv run python -m optimize_caching.main     # terminal 2: gera o tráfego e mostra o perfil
+```
+
+O servidor escuta na porta 3000 (ou na porta de `PORT`), e o chat fica em
+http://localhost:3000/. Só é preciso ter `OPENAI_API_KEY`. O `main.py` zera o
+`spend.jsonl` antes de começar e lê o `workload.json` da pasta atual.
+
+Arquivos:
+
+- [server.py](src/optimize_caching/server.py),
+  [assistant.py](src/optimize_caching/assistant.py),
+  [llm.py](src/optimize_caching/llm.py),
+  [cost_layer.py](src/optimize_caching/cost_layer.py),
+  [spend_log.py](src/optimize_caching/spend_log.py),
+  [templates/chat.html](src/optimize_caching/templates/chat.html) e
+  [data/policy.md](src/optimize_caching/data/policy.md): iguais aos do
+  llm_costs, mudando só os imports de `llm_costs.*` para
+  `optimize_caching.*` (o `cost_layer.py` também passa os
+  argumentos de `calculate_cost` por nome). As rotas são as mesmas da
+  [tabela do llm_costs](#rotas-do-servidor).
+- [prompt.py](src/optimize_caching/prompt.py): monta a entrada com o cabeçalho
+  variável antes da política, como descrito acima.
+- [main.py](src/optimize_caching/main.py): repete a conversa, confere os fatos
+  da política em cada resposta e imprime o perfil de gasto.
+- [opt2.py](src/optimize_caching/opt2.py): outra versão do `spend_log.py`, em
+  que `summarize` trata o log vazio à parte e soma os tokens em um único laço.
+  Nenhum outro módulo usa este arquivo.

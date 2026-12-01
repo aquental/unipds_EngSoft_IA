@@ -1,8 +1,8 @@
 from openai import OpenAI
 
-from chatbot.cost_layer import Completion, completion_from_response
-from chatbot.prompts import build_input
-from chatbot.spend_log import log_completion
+from optimize_caching.cost_layer import Completion, completion_from_response
+from optimize_caching.prompt import build_input
+from optimize_caching.spend_log import log_completion
 
 MODEL = "gpt-5.6-sol"
 
