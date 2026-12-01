@@ -38,7 +38,7 @@ def load_knowledge_base(knowledge_dir: str = "knowledge") -> dict:
         with open(file_path, 'r', encoding='utf-8') as f:
             content = f.read()
             knowledge_base[doc_id] = content  # {key1:value1, key2:value2, ...}  --> {doc_id:content}
-    print(f"Loaded: {doc_id} ({len(content)} characters)")
+        print(f"Loaded: {doc_id} ({len(content)} characters)")
 
     return knowledge_base
 
