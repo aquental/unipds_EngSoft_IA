@@ -1,17 +1,23 @@
 [project]
 name = "augmented-generation"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG (retrieval-augmented generation) with semantic search over OpenAI embeddings"
 readme = "README.md"
 authors = [
     { name = "Antonio Quental", email = "antonio.quental@gmail.com" }
 ]
 requires-python = ">=3.15.2"
-dependencies = []
+dependencies = [
+    "anthropic>=2.16.0",
+    "matplotlib>=3.11.2",
+    "networkx>=3.7",
+    "numpy>=2.5.5",
+    "openai>=3.61.0",
+    "python-dotenv>=1.2.4",
+    "tiktoken>=0.14.0",
+]
 
-[project.scripts]
-augmented-generation = "augmented_generation:main"
-
-[build-system]
-requires = ["uv_build>=0.13.10,<0.14.0"]
-build-backend = "uv_build"
+# The code in src/RAG is a set of standalone scripts, not an importable
+# package, so uv only installs the dependencies and does not build the project.
+[tool.uv]
+package = false

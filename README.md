@@ -83,15 +83,14 @@ Crie um arquivo `.env` com `OPENAI_API_KEY=sk-...` na pasta
 
 ```bash
 cd augmented-generation
-uv run --no-project --with-requirements requirements.txt python src/RAG/01.RAG-Project.py
-uv run --no-project --with-requirements requirements.txt python "src/RAG/03.Exercise Solution.py"
+uv sync
+uv run python src/RAG/01.RAG-Project.py
+uv run python "src/RAG/03.Exercise Solution.py"
 ```
 
-As dependências estão no `requirements.txt`, não no `pyproject.toml`, por isso
-o `--with-requirements`. O `--no-project` é necessário porque o projeto ainda
-não tem o pacote `src/augmented_generation` que o `pyproject.toml` espera, e o
-`uv run` falha ao tentar instalá-lo. Os nomes de arquivo com espaço precisam
-de aspas.
+Os nomes de arquivo com espaço precisam de aspas. O
+[README do augmented-generation](./augmented-generation/README.md) explica o
+fluxo do RAG, as bases de conhecimento e como fazer o exercício.
 
 ## Licença
 
